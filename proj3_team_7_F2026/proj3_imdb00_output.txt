@@ -1,0 +1,210 @@
+SQL> 
+SQL> -- Q1. Retrieve by the years (for any 10 year period), the count of movies
+SQL> --     produced in a genre() whose rating is greater than the average rating
+SQL> --     of movies in that genre for that year.
+SQL> 
+SQL> WITH horror_genre AS(
+  2  	 SELECT tb.startyear, tr.averagerating
+  3  	 FROM IMDB00.TITLE_BASICS tb, IMDB00.TITLE_RATINGS tr
+  4  	 WHERE tb.tconst = tr.tconst
+  5  	 AND tb.titletype = 'movie'
+  6  	 AND tb.genres LIKE 'Horror'
+  7  	 AND tb.startyear LIKE '200%'
+  8  ),
+  9  yearly_average_rating AS(
+ 10  	 SELECT startyear, AVG(averagerating) AS avg_rating
+ 11  	 FROM horror_genre
+ 12  	 GROUP BY startyear
+ 13  )
+ 14  SELECT hg.startyear, 'Horror' AS genres, COUNT(*) AS above_avg
+ 15  FROM horror_genre hg, yearly_average_rating yr
+ 16  WHERE hg.startyear = yr.startyear
+ 17  	 AND hg.averagerating > yr.avg_rating
+ 18  GROUP BY hg.startyear
+ 19  ORDER BY hg.startyear;
+
+STARTYEAR  GENRES  ABOVE_AVG                                                                                                                          
+---------- ------ ----------                                                                                                                          
+2000       Horror         28                                                                                                                          
+2001       Horror         23                                                                                                                          
+2002       Horror         22                                                                                                                          
+2003       Horror         22                                                                                                                          
+2004       Horror         41                                                                                                                          
+2005       Horror         56                                                                                                                          
+2006       Horror         72                                                                                                                          
+2007       Horror         85                                                                                                                          
+2008       Horror         89                                                                                                                          
+2009       Horror         86                                                                                                                          
+
+10 rows selected.
+
+Elapsed: 00:00:00.23
+SQL> 
+SQL> -- Q2. Retrieve the average ratings of the movies by genre for a
+SQL> --     5-year period.
+SQL> 
+SQL> SELECT tb.startyear, tb.genres, AVG(tr.averagerating) AS avg_rating
+  2  FROM IMDB00.TITLE_BASICS tb, IMDB00.TITLE_RATINGS tr
+  3  WHERE tb.tconst = tr.tconst
+  4  	 AND tb.titletype = 'movie'
+  5  	 AND tb.startyear BETWEEN '2015' AND '2019'
+  6  	 AND tb.genres IN ('Drama', 'Horror', 'Thriller', 'Sci-Fi')
+  7  GROUP BY tb.startyear, tb.genres
+  8  ORDER BY tb.startyear, tb.genres;
+
+STARTYEAR                                                                                                                                             
+----------                                                                                                                                            
+GENRES                                                                                                                                                
+------------------------------------------------------------------------------------------------------------------------------------------------------
+AVG_RATING                                                                                                                                            
+----------                                                                                                                                            
+2015                                                                                                                                                  
+Drama                                                                                                                                                 
+6.33519761                                                                                                                                            
+                                                                                                                                                      
+2015                                                                                                                                                  
+Horror                                                                                                                                                
+4.62526316                                                                                                                                            
+                                                                                                                                                      
+2015                                                                                                                                                  
+Sci-Fi                                                                                                                                                
+5.57777778                                                                                                                                            
+                                                                                                                                                      
+2015                                                                                                                                                  
+Thriller                                                                                                                                              
+5.48466258                                                                                                                                            
+                                                                                                                                                      
+2016                                                                                                                                                  
+Drama                                                                                                                                                 
+6.42581818                                                                                                                                            
+                                                                                                                                                      
+2016                                                                                                                                                  
+Horror                                                                                                                                                
+4.60257235                                                                                                                                            
+                                                                                                                                                      
+2016                                                                                                                                                  
+Sci-Fi                                                                                                                                                
+5.43333333                                                                                                                                            
+                                                                                                                                                      
+2016                                                                                                                                                  
+Thriller                                                                                                                                              
+ 5.5172973                                                                                                                                            
+                                                                                                                                                      
+2017                                                                                                                                                  
+Drama                                                                                                                                                 
+6.46897668                                                                                                                                            
+                                                                                                                                                      
+2017                                                                                                                                                  
+Horror                                                                                                                                                
+4.70433673                                                                                                                                            
+                                                                                                                                                      
+2017                                                                                                                                                  
+Sci-Fi                                                                                                                                                
+5.85471698                                                                                                                                            
+                                                                                                                                                      
+2017                                                                                                                                                  
+Thriller                                                                                                                                              
+ 5.3877451                                                                                                                                            
+                                                                                                                                                      
+2018                                                                                                                                                  
+Drama                                                                                                                                                 
+6.35958612                                                                                                                                            
+                                                                                                                                                      
+2018                                                                                                                                                  
+Horror                                                                                                                                                
+4.57265193                                                                                                                                            
+                                                                                                                                                      
+2018                                                                                                                                                  
+Sci-Fi                                                                                                                                                
+ 5.0952381                                                                                                                                            
+                                                                                                                                                      
+2018                                                                                                                                                  
+Thriller                                                                                                                                              
+5.38656126                                                                                                                                            
+                                                                                                                                                      
+2019                                                                                                                                                  
+Drama                                                                                                                                                 
+6.31805897                                                                                                                                            
+                                                                                                                                                      
+2019                                                                                                                                                  
+Horror                                                                                                                                                
+4.51072386                                                                                                                                            
+                                                                                                                                                      
+2019                                                                                                                                                  
+Sci-Fi                                                                                                                                                
+5.23055556                                                                                                                                            
+                                                                                                                                                      
+2019                                                                                                                                                  
+Thriller                                                                                                                                              
+5.35573123                                                                                                                                            
+                                                                                                                                                      
+
+20 rows selected.
+
+Elapsed: 00:00:00.15
+SQL> 
+SQL> -- Q3. Find the number of movies done by favorite actor and actress
+SQL> --     for each year.
+SQL> 
+SQL> -- First for favorite actor
+SQL> SELECT nb.primaryname || ',' || tb.startyear || ',' || COUNT(*)
+  2  FROM IMDB00.NAME_BASICS nb, IMDB00.TITLE_PRINCIPALS tp, IMDB00.TITLE_BASICS tb
+  3  WHERE nb.nconst = tp.nconst
+  4  	 AND tp.tconst = tb.tconst
+  5  	 AND tb.startyear NOT LIKE '\N'
+  6  	 AND tb.titletype = 'movie'
+  7  	 AND nb.primaryname = 'Tom Holland'
+  8  	 AND tp.category = 'actor'
+  9  GROUP BY nb.primaryname, tb.startyear
+ 10  ORDER BY COUNT(*) DESC, tb.startyear;
+
+NB.PRIMARYNAME||','||TB.STARTYEAR||','||COUNT(*)                                                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Tom Holland,2021,3                                                                                                                                    
+Tom Holland,2016,2                                                                                                                                    
+Tom Holland,2017,2                                                                                                                                    
+Tom Holland,2020,2                                                                                                                                    
+Tom Holland,1971,1                                                                                                                                    
+Tom Holland,2012,1                                                                                                                                    
+Tom Holland,2013,1                                                                                                                                    
+Tom Holland,2019,1                                                                                                                                    
+Tom Holland,2022,1                                                                                                                                    
+
+9 rows selected.
+
+Elapsed: 00:00:00.16
+SQL> 
+SQL> -- Next for favorite actress
+SQL> SELECT nb.primaryname || ',' || tb.startyear || ',' || COUNT(*)
+  2  FROM IMDB00.NAME_BASICS nb, IMDB00.TITLE_PRINCIPALS tp, IMDB00.TITLE_BASICS tb
+  3  WHERE nb.nconst = tp.nconst
+  4  	 AND tp.tconst = tb.tconst
+  5  	 AND tb.startyear NOT LIKE '\N'
+  6  	 AND tb.titletype = 'movie'
+  7  	 AND nb.primaryname = 'Jennifer Lawrence'
+  8  	 AND tp.category = 'actress'
+  9  GROUP BY nb.primaryname, tb.startyear
+ 10  ORDER BY COUNT(*) DESC, tb.startyear;
+
+NB.PRIMARYNAME||','||TB.STARTYEAR||','||COUNT(*)                                                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Jennifer Lawrence,2012,3                                                                                                                              
+Jennifer Lawrence,2016,3                                                                                                                              
+Jennifer Lawrence,2011,2                                                                                                                              
+Jennifer Lawrence,2013,2                                                                                                                              
+Jennifer Lawrence,2014,2                                                                                                                              
+Jennifer Lawrence,2015,2                                                                                                                              
+Jennifer Lawrence,2008,1                                                                                                                              
+Jennifer Lawrence,2010,1                                                                                                                              
+Jennifer Lawrence,2017,1                                                                                                                              
+Jennifer Lawrence,2018,1                                                                                                                              
+Jennifer Lawrence,2019,1                                                                                                                              
+Jennifer Lawrence,2021,1                                                                                                                              
+Jennifer Lawrence,2022,1                                                                                                                              
+Jennifer Lawrence,2023,1                                                                                                                              
+
+14 rows selected.
+
+Elapsed: 00:00:00.27
+SQL> 
+SQL> SPOOL OFF
