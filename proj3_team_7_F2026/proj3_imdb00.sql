@@ -4,8 +4,8 @@
 SET ECHO ON
 SET FEEDBACK ON
 SET TIMING ON
-SET LINESIZE 100
-SET PAGESIZE 200
+SET LINESIZE 150
+SET PAGESIZE 100
 
 SPOOL proj3_imdb00_output.txt
 
@@ -48,19 +48,27 @@ ORDER BY tb.startyear, tb.genres;
 -- Q3. Find the number of movies done by favorite actor and actress
 --     for each year.
 
+-- First for favorite actor
 SELECT nb.primaryname || ',' || tb.startyear || ',' || COUNT(*)
 FROM IMDB00.NAME_BASICS nb, IMDB00.TITLE_PRINCIPALS tp, IMDB00.TITLE_BASICS tb
 WHERE nb.nconst = tp.nconst
     AND tp.tconst = tb.tconst
     AND tb.startyear NOT LIKE '\N'
     AND tb.titletype = 'movie'
-    AND (
-    (nb.primaryname = 'Tom Holland'
-        AND tp.category = 'actor')
-    OR
-    (nb.primaryname = 'Emma Watson'
-        AND tp.category = 'actress')
-    )
+    AND nb.primaryname = 'Tom Holland'
+    AND tp.category = 'actor'
+GROUP BY nb.primaryname, tb.startyear
+ORDER BY COUNT(*) DESC, tb.startyear;
+
+-- Next for favorite actress
+SELECT nb.primaryname || ',' || tb.startyear || ',' || COUNT(*)
+FROM IMDB00.NAME_BASICS nb, IMDB00.TITLE_PRINCIPALS tp, IMDB00.TITLE_BASICS tb
+WHERE nb.nconst = tp.nconst
+    AND tp.tconst = tb.tconst
+    AND tb.startyear NOT LIKE '\N'
+    AND tb.titletype = 'movie'
+    AND nb.primaryname = 'Jennifer Lawrence'
+    AND tp.category = 'actress'
 GROUP BY nb.primaryname, tb.startyear
 ORDER BY COUNT(*) DESC, tb.startyear;
 
