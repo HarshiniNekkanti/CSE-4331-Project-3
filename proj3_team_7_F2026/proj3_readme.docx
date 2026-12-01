@@ -18,4 +18,12 @@ different index configurations have been implemented for all the 3 queries.
 times for different configurations.
 6. proj3_readme.docx - A report summarizing all the work done for project.
 
+Division of Labor:
+For the IMDB00, Harshini did the sql file as well as the output. For the IMDB01, Lucia did the sql file as well as the output.
+For the proj3_readme document, Harshini did the document. For the Project 3 Index Selection and Response Time Analysis word
+document, Lucia did the document.
+
 Issues Encountered:
+One issue we encountered was not being able to connect to Oracle. We had to contact IT to be able to have our account be
+connected and get a temporary password. After we used the temporary password, we were able to change to a permanent one
+and it worked. 
