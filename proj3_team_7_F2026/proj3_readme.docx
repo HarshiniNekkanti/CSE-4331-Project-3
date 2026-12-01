@@ -1,0 +1,21 @@
+CSE 4331 Project 3 Report
+
+Team 7, Harshini Nekkanti ID - 1002208177, Lucia Guerrero ID - 1001756570
+
+Option Choice - We have chosen option A. We have not used AI.
+
+Overall Status: We have completed and implemented both imdb00.sql (without indexes) and imdb01.sql (with indexes).
+Both the files have output files containing the execution and results of the queries. A word file explaining
+the choices of indexes and the analysis table summarizing the results and response times is also included.
+
+File Descriptions: 
+1. proj3_imdb00.sql - A file containing all the 3 english queries translated into SQL for imdb00 database. 
+2. proj3_imdb01.sql - A file containing all the 3 english queries translated into SQL for imdb01 database where
+different index configurations have been implemented for all the 3 queries.
+3. proj3_imdb00_output.txt - Spooled output after execution of proj3_imdb00.sql (query results and response times).
+4. proj3_imdb01_output.txt - Spooled output after execution of proj3_imdb01.sql (query results and response times).
+5. Index selection and Response time analysis - A word document explaining the index choices and the analysis of response
+times for different configurations.
+6. proj3_readme.docx - A report summarizing all the work done for project.
+
+Issues Encountered:
